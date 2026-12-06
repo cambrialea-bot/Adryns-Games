@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slope - Adryn's Games</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0f1115; color: #e6e6e6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Helvetica, Arial, sans-serif; }
+a { color: #8ab4ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.agnav { display: flex; align-items: center; gap: 24px;
+  padding: 14px 24px; background: #15181f;
+  border-bottom: 1px solid #262a33;
+  position: sticky; top: 0; z-index: 50; }
+.agnav-brand { font-weight: 700; font-size: 18px; color: #fff; }
+.agnav-links { list-style: none; display: flex; gap: 18px;
+  margin: 0; padding: 0; flex-wrap: wrap; }
+.agnav-links a { color: #cfd2d8; font-size: 15px; }
+.agnav-links a:hover { color: #fff; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { margin-top: 0; font-weight: 700; letter-spacing: -0.3px; }
+
+/* Home tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px; margin-top: 20px; }
+.tile { background: #1a1e27; border: 1px solid #262a33; border-radius: 12px;
+  padding: 18px; transition: transform 0.12s, border-color 0.12s; display: block; }
+.tile:hover { transform: translateY(-2px); border-color: #3a4152;
+  text-decoration: none; }
+.tile h2 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+.tile p { margin: 0; color: #9aa0ab; font-size: 14px; }
+
+/* Game frame wrapper */
+.gameframe { background: #000; border-radius: 10px; overflow: hidden;
+  border: 1px solid #262a33; margin-top: 16px; }
+.gameframe iframe { display: block; width: 100%; height: 720px;
+  border: 0; background: #000; }
+
+footer { text-align: center; padding: 20px; color: #6b7080; font-size: 12px; }</style>
+
+</head>
+<body>
+<nav class="agnav">
+  <a href="index.html" class="agnav-brand">Adryn's Games</a>
+  <ul class="agnav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="granny.html">Granny</a></li>
+    <li><a href="slope.html">Slope</a></li>
+    <li><a href="motox3m.html">Moto X3M</a></li>
+    <li><a href="snow-rider-3d.html">Snow Rider 3D</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Slope</h1><div class="gameframe"><iframe srcdoc="<style>
+  #menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .game-btn { padding: 10px 16px; font-size: 16px; font-family: sans-serif; border: none; border-radius: 8px; background: #0288d1; color: #fff; cursor: pointer; }
+  .game-btn.active { background: #01579b; }
+  #game-wrap { position: relative; width: 100%; height: calc(100vh - 110px); background: #000; overflow: hidden; }
+  #fs-btn { margin-top: 8px; padding: 10px 20px; font-size: 16px; border: none; border-radius: 8px; background: #222; color: #fff; cursor: pointer; }
+</style>
+
+<div id=&quot;menu&quot;></div>
+<div id=&quot;game-wrap&quot;><iframe id=&quot;game-frame&quot; scrolling=&quot;no&quot; allowfullscreen></iframe></div>
+<button id=&quot;fs-btn&quot; onclick=&quot;goFull()&quot;>⛶ Fullscreen</button>
+
+<script>
+// ===== YOUR GAMES =====
+// One line per game: the button name, the game's embed link, and its width and height
+var GAMES = [
+  { name: &quot;Slope&quot;, url: &quot;https://y8.com/embed/slope&quot;, w: 960, h: 641 },
+  // { name: &quot;Another Game&quot;, url: &quot;PASTE EMBED LINK HERE&quot;, w: 960, h: 640 },
+];
+
+// Set to true to stretch games to fill every edge (they may look a bit squished)
+var STRETCH = false;
+
+var frame = document.getElementById(&quot;game-frame&quot;);
+var current = GAMES[0];
+
+// Make a button for each game
+GAMES.forEach(function (g, i) {
+  var b = document.createElement(&quot;button&quot;);
+  b.className = &quot;game-btn&quot;;
+  b.textContent = g.name;
+  b.onclick = function () { loadGame(i); };
+  document.getElementById(&quot;menu&quot;).appendChild(b);
+});
+
+// Load a game into the player on this page
+function loadGame(i) {
+  current = GAMES[i];
+  frame.src = current.url;
+  var btns = document.querySelectorAll(&quot;.game-btn&quot;);
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].className = &quot;game-btn&quot; + (j === i ? &quot; active&quot; : &quot;&quot;);
+  }
+  fit();
+}
+
+// Zoom the game to fill the player
+function fit() {
+  var wrap = document.getElementById(&quot;game-wrap&quot;);
+  var sx = wrap.clientWidth / current.w;
+  var sy = wrap.clientHeight / current.h;
+  var k = STRETCH ? sx + &quot;,&quot; + sy : Math.min(sx, sy);
+  frame.style.cssText = &quot;position:absolute;top:50%;left:50%;border:0;width:&quot; + current.w +
+    &quot;px;height:&quot; + current.h + &quot;px;transform:translate(-50%,-50%) scale(&quot; + k + &quot;)&quot;;
+}
+window.addEventListener(&quot;resize&quot;, fit);
+document.addEventListener(&quot;fullscreenchange&quot;, fit);
+
+function goFull() {
+  var wrap = document.getElementById(&quot;game-wrap&quot;);
+  if (document.fullscreenEnabled &amp;&amp; wrap.requestFullscreen) {
+    wrap.requestFullscreen().catch(openWindow);
+    return;
+  }
+  openWindow();
+}
+
+function openWindow() {
+  var btn = document.getElementById(&quot;fs-btn&quot;);
+  var win = window.open(&quot;&quot;, &quot;_blank&quot;,
+    &quot;popup,width=&quot; + screen.availWidth + &quot;,height=&quot; + screen.availHeight + &quot;,left=0,top=0&quot;);
+
+  if (!win) {
+    btn.textContent = &quot;Allow pop-ups for this site, then click again&quot;;
+    return;
+  }
+
+  try {
+    win.document.write(
+      '<!DOCTYPE html><html><head><title>Fullscreen</title><style>' +
+      'html,body{margin:0;height:100%;background:#000;overflow:hidden}' +
+      '#b{position:fixed;top:10px;right:10px;z-index:99;padding:8px 14px;border:none;' +
+      'border-radius:6px;background:rgba(0,0,0,.7);color:#fff;font-size:14px;cursor:pointer}' +
+      '</style></head><body>' +
+      '<iframe src=&quot;' + current.url + '&quot; scrolling=&quot;no&quot; allowfullscreen></iframe>' +
+      '<button id=&quot;b&quot; onclick=&quot;document.documentElement.requestFullscreen();this.remove()&quot;>' +
+      '⛶ Click for fullscreen</button>' +
+      '<scr' + 'ipt>' +
+      'var W=' + current.w + ',H=' + current.h + ',S=' + STRETCH + ',f=document.querySelector(&quot;iframe&quot;);' +
+      'function fit(){var sx=innerWidth/W,sy=innerHeight/H,k=S?sx+&quot;,&quot;+sy:Math.min(sx,sy);' +
+      'f.style.cssText=&quot;position:absolute;top:50%;left:50%;border:0;width:&quot;+W+&quot;px;height:&quot;+H+' +
+      '&quot;px;transform:translate(-50%,-50%) scale(&quot;+k+&quot;)&quot;;}' +
+      'addEventListener(&quot;resize&quot;,fit);fit();' +
+      '</scr' + 'ipt></body></html>'
+    );
+    win.document.close();
+  } catch (e) {
+    btn.textContent = &quot;Fullscreen is blocked here&quot;;
+  }
+}
+
+loadGame(0);
+</script>" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen></iframe></div>
+</main>
+<footer>Adryn's Games</footer>
+</body>
+</html>
