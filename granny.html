@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granny - Adryn's Games</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0f1115; color: #e6e6e6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Helvetica, Arial, sans-serif; }
+a { color: #8ab4ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.agnav { display: flex; align-items: center; gap: 24px;
+  padding: 14px 24px; background: #15181f;
+  border-bottom: 1px solid #262a33;
+  position: sticky; top: 0; z-index: 50; }
+.agnav-brand { font-weight: 700; font-size: 18px; color: #fff; }
+.agnav-links { list-style: none; display: flex; gap: 18px;
+  margin: 0; padding: 0; flex-wrap: wrap; }
+.agnav-links a { color: #cfd2d8; font-size: 15px; }
+.agnav-links a:hover { color: #fff; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { margin-top: 0; font-weight: 700; letter-spacing: -0.3px; }
+
+/* Home tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px; margin-top: 20px; }
+.tile { background: #1a1e27; border: 1px solid #262a33; border-radius: 12px;
+  padding: 18px; transition: transform 0.12s, border-color 0.12s; display: block; }
+.tile:hover { transform: translateY(-2px); border-color: #3a4152;
+  text-decoration: none; }
+.tile h2 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+.tile p { margin: 0; color: #9aa0ab; font-size: 14px; }
+
+/* Game frame wrapper */
+.gameframe { background: #000; border-radius: 10px; overflow: hidden;
+  border: 1px solid #262a33; margin-top: 16px; }
+.gameframe iframe { display: block; width: 100%; height: 720px;
+  border: 0; background: #000; }
+
+footer { text-align: center; padding: 20px; color: #6b7080; font-size: 12px; }</style>
+
+</head>
+<body>
+<nav class="agnav">
+  <a href="index.html" class="agnav-brand">Adryn's Games</a>
+  <ul class="agnav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="granny.html">Granny</a></li>
+    <li><a href="slope.html">Slope</a></li>
+    <li><a href="motox3m.html">Moto X3M</a></li>
+    <li><a href="snow-rider-3d.html">Snow Rider 3D</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Granny</h1><div class="gameframe"><iframe srcdoc="<html lang=&quot;en-us&quot;>
+<head>
+    <title>Granny Original</title>
+    <meta charset=&quot;utf-8&quot;>
+    <meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;>
+    <meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=utf-8&quot;>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/bubbls/granny@212c543a85b243c4a0b92211f557e760d83d2292/TemplateData/style.css&quot;>
+    <script src=&quot;https://cdn.jsdelivr.net/gh/bubbls/granny@212c543a85b243c4a0b92211f557e760d83d2292/sdk.js&quot;></script>
+    <!-- GameMonetize SDK Entegrasyonu -->
+    <script type=&quot;text/javascript&quot;>
+        window.SDK_OPTIONS = {
+            gameId: &quot;jp112o3o4hzgrnc7zaewjkrfk282pul8&quot;,
+            onEvent: function (a) {
+                switch (a.name) {
+                    case &quot;SDK_GAME_PAUSE&quot;:
+                        console.log(&quot;Oyun duraklatıldı, ses kapatılıyor...&quot;);
+                        if (typeof myGameInstance !== 'undefined' &amp;&amp; myGameInstance) {
+                            myGameInstance.SendMessage('AudioManager', 'MuteAudio');
+                        }
+                        break;
+                    case &quot;SDK_GAME_START&quot;:
+                        console.log(&quot;Reklam bitti, oyun devam ediyor...&quot;);
+                        if (typeof myGameInstance !== 'undefined' &amp;&amp; myGameInstance) {
+                            myGameInstance.SendMessage('AudioManager', 'UnmuteAudio');
+                        }
+                        break;
+                    case &quot;SDK_READY&quot;:
+                        console.log(&quot;SDK hazır.&quot;);
+                        break;
+                }
+            }
+        };
+        (function (a, b, c) {
+            var d = a.getElementsByTagName(b)[0];
+            a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = &quot;https://cdn.jsdelivr.net/gh/testamalame/sef@main/sedk.js&quot;, d.parentNode.insertBefore(a, d));
+        })(document, &quot;script&quot;, &quot;gamemonetize-sdk&quot;);
+    </script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: url('https://cdn.jsdelivr.net/gh/gru6nny/ohd@main/background.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+        #unity-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+        #unity-loading-bar {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            display: block;
+        }
+        #unity-logo {
+            position: absolute;
+            top: calc(50% - 100px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: auto;
+        }
+        #unity-logo img {
+            max-width: 100%;
+            height: auto;
+        }
+        #unity-progress-bar-empty {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        #unity-progress-bar-full {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: #4caf50;
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+        #unity-warning {
+            position: absolute;
+            left: 50%;
+            top: 5%;
+            transform: translate(-50%);
+            background: white;
+            padding: 10px;
+            display: none;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id=&quot;unity-container&quot;>
+        <canvas id=&quot;unity-canvas&quot; style=&quot;position: absolute; width: 100%; height: 100%&quot;></canvas>
+        <div id=&quot;unity-loading-bar&quot;>
+            <div id=&quot;unity-logo&quot;>
+            </div>
+            <div id=&quot;unity-progress-bar-empty&quot;>
+                <div id=&quot;unity-progress-bar-full&quot;></div>
+            </div>
+        </div>
+        <div id=&quot;unity-warning&quot;></div>
+    </div>
+    <script>
+        async function mergeUnityWebFiles(baseUrl, filePrefix, totalParts, extension) {
+            const partUrls = [];
+            for (let i = 1; i <= totalParts; i++) {
+                partUrls.push(`${baseUrl}/${filePrefix}_part${i}.${extension}`);
+            }
+
+            const buffers = [];
+            for (let i = 0; i < totalParts; i++) {
+                const response = await fetch(partUrls[i]);
+                if (!response.ok) {
+                    throw new Error(`Failed to load part: ${partUrls[i]}`);
+                }
+                const buffer = await response.arrayBuffer();
+                buffers.push(buffer);
+
+                const progress = ((i + 1) / totalParts) * 100;
+                document.querySelector(&quot;#unity-progress-bar-full&quot;).style.width = `${progress}%`;
+            }
+
+            const totalLength = buffers.reduce((acc, buffer) => acc + buffer.byteLength, 0);
+            const combinedBuffer = new Uint8Array(totalLength);
+            let offset = 0;
+
+            buffers.forEach((buffer) => {
+                combinedBuffer.set(new Uint8Array(buffer), offset);
+                offset += buffer.byteLength;
+            });
+
+            return combinedBuffer;
+        }
+
+        var container = document.querySelector(&quot;#unity-container&quot;);
+        var canvas = document.querySelector(&quot;#unity-canvas&quot;);
+        var loadingBar = document.querySelector(&quot;#unity-loading-bar&quot;);
+        var progressBarFull = document.querySelector(&quot;#unity-progress-bar-full&quot;);
+        var warningBanner = document.querySelector(&quot;#unity-warning&quot;);
+
+        let myGameInstance = null;
+        let isAdShown = false;
+
+        function unityShowBanner(msg, type) {
+            function updateBannerVisibility() {
+                warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+            }
+            var div = document.createElement('div');
+            div.innerHTML = msg;
+            warningBanner.appendChild(div);
+            if (type == 'error') div.style = 'background: red; padding: 10px;';
+            else {
+                if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+                setTimeout(function() {
+                    warningBanner.removeChild(div);
+                    updateBannerVisibility();
+                }, 5000);
+            }
+            updateBannerVisibility();
+        }
+
+        function showAdOnClick() {
+            if (!isAdShown &amp;&amp; typeof sdk !== 'undefined' &amp;&amp; typeof sdk.showBanner !== 'undefined') {
+                sdk.showBanner();
+                isAdShown = true;
+            }
+        }
+
+        var buildUrl = &quot;https://cdn.jsdelivr.net/gh/gru6nny/ohd@main/Build&quot;;
+        var loaderUrl = buildUrl + &quot;/Granny.loader.js&quot;;
+
+        async function initializeGame() {
+            try {
+                const dataBuffer = await mergeUnityWebFiles(buildUrl, &quot;Granny&quot;, 2, &quot;data&quot;);
+                const wasmBuffer = await mergeUnityWebFiles(buildUrl, &quot;Granny&quot;, 2, &quot;wasm&quot;);
+
+                const dataBlobUrl = URL.createObjectURL(new Blob([dataBuffer], { type: &quot;application/octet-stream&quot; }));
+                const wasmBlobUrl = URL.createObjectURL(new Blob([wasmBuffer], { type: &quot;application/octet-stream&quot; }));
+
+                var config = {
+                    dataUrl: dataBlobUrl,
+                    frameworkUrl: buildUrl + &quot;/Granny.framework.js&quot;,
+                    codeUrl: wasmBlobUrl,
+                    streamingAssetsUrl: &quot;https://cdn.jsdelivr.net/gh/gru6nny/ohd@main/StreamingAssets&quot;,
+                    companyName: &quot;Anastasia Kazantseva&quot;,
+                    productName: &quot;Granny&quot;,
+                    productVersion: &quot;1.0&quot;,
+                    showBanner: unityShowBanner,
+                };
+
+                var script = document.createElement(&quot;script&quot;);
+                script.src = loaderUrl;
+                script.onload = () => {
+                    createUnityInstance(canvas, config, (progress) => {
+                        progressBarFull.style.width = 100 * progress + &quot;%&quot;;
+                    }).then((unityInstance) => {
+                        myGameInstance = unityInstance;
+                        loadingBar.style.display = &quot;none&quot;;
+                        // Oyun yüklendiğinde tıklama olayını ekle
+                        canvas.addEventListener('pointerdown', showAdOnClick);
+                        canvas.addEventListener('touchstart', showAdOnClick);
+                    }).catch((message) => {
+                        alert(message);
+                    });
+                };
+
+                document.body.appendChild(script);
+            } catch (error) {
+                console.error(&quot;Game initialization failed:&quot;, error);
+            }
+        }
+
+        initializeGame();
+    </script><script> 
+function toggleFullscreen() {
+    const elem = document.documentElement;
+
+    if (!document.fullscreenElement) {
+
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+            elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+            elem.msRequestFullscreen();
+        }
+    } else {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+        }
+    }
+}
+
+document.addEventListener(&quot;keydown&quot;, function() {
+  if (event.key === &quot;f&quot; || event.key === &quot;F&quot;) {
+    toggleFullscreen();
+  }
+})</script>
+
+<!-- ===== Fullscreen button (added) ===== -->
+<style>
+  #fs-btn {
+    position: fixed; top: 10px; right: 10px; z-index: 2147483647;
+    padding: 8px 14px; background: #000; color: #fff; border: 2px solid #fff;
+    font: bold 13px Consolas, 'Courier New', monospace; letter-spacing: .15em;
+    box-shadow: 0 0 12px rgba(255,255,255,.35), 3px 3px 0 #555;
+    cursor: pointer; opacity: .75; transition: opacity .2s, transform .1s;
+  }
+  #fs-btn:hover { opacity: 1; transform: scale(1.05); }
+  #fs-btn:active { transform: scale(.95); }
+  :fullscreen #fs-btn { opacity: .25; }
+</style>
+<button id=&quot;fs-btn&quot; type=&quot;button&quot;>&amp;#x26F6; FULLSCREEN</button>
+<script>
+(function () {
+  var GAME_SRC = &quot;<html lang=&quot;en-us&quot;>
+<head>
+    <title>Granny Original</title>
+    <meta charset=&quot;utf-8&quot;>
+    <meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;>
+    <meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=utf-8&quot;>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/bubbls/granny@212c543a85b243c4a0b92211f557e760d83d2292/TemplateData/style.css&quot;>
+    <script src=&quot;https://cdn.jsdelivr.net/gh/bubbls/granny@212c543a85b243c4a0b92211f557e760d83d2292/sdk.js&quot;></script>
+    <!-- GameMonetize SDK Entegrasyonu -->
+    <script type=&quot;text/javascript&quot;>
+        window.SDK_OPTIONS = {
+            gameId: &quot;jp112o3o4hzgrnc7zaewjkrfk282pul8&quot;,
+            onEvent: function (a) {
+                switch (a.name) {
+                    case &quot;SDK_GAME_PAUSE&quot;:
+                        console.log(&quot;Oyun duraklatıldı, ses kapatılıyor...&quot;);
+                        if (typeof myGameInstance !== 'undefined' &amp;&amp; myGameInstance) {
+                            myGameInstance.SendMessage('AudioManager', 'MuteAudio');
+                        }
+                        break;
+                    case &quot;SDK_GAME_START&quot;:
+                        console.log(&quot;Reklam bitti, oyun devam ediyor...&quot;);
+                        if (typeof myGameInstance !== 'undefined' &amp;&amp; myGameInstance) {
+                            myGameInstance.SendMessage('AudioManager', 'UnmuteAudio');
+                        }
+                        break;
+                    case &quot;SDK_READY&quot;:
+                        console.log(&quot;SDK hazır.&quot;);
+                        break;
+                }
+            }
+        };
+        (function (a, b, c) {
+            var d = a.getElementsByTagName(b)[0];
+            a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = &quot;https://cdn.jsdelivr.net/gh/testamalame/sef@main/sedk.js&quot;, d.parentNode.insertBefore(a, d));
+        })(document, &quot;script&quot;, &quot;gamemonetize-sdk&quot;);
+    </script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: url('https://cdn.jsdelivr.net/gh/gru6nny/ohd@main/background.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+        #unity-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+        #unity-loading-bar {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            display: block;
+        }
+        #unity-logo {
+            position: absolute;
+            top: calc(50% - 100px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: auto;
+        }
+        #unity-logo img {
+            max-width: 100%;
+            height: auto;
+        }
+        #unity-progress-bar-empty {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        #unity-progress-bar-full {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: #4caf50;
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+        #unity-warning {
+            position: absolute;
+            left: 50%;
+            top: 5%;
+            transform: translate(-50%);
+            background: white;
+            padding: 10px;
+            display: none;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id=&quot;unity-container&quot;>
+        <canvas id=&quot;unity-canvas&quot; style=&quot;position: absolute; width: 100%; height: 100%&quot;></canvas>
+        <div id=&quot;unity-loading-bar&quot;>
+            <div id=&quot;unity-logo&quot;>
+            </div>
+            <div id=&quot;unity-progress-bar-empty&quot;>
+                <div id=&quot;unity-progress-bar-full&quot;></div>
+            </div>
+        </div>
+        <div id=&quot;unity-warning&quot;></div>
+    </div>
+    <script>
+        async function mergeUnityWebFiles(baseUrl, filePrefix, totalParts, extension) {
+            const partUrls = [];
+            for (let i = 1; i <= totalParts; i++) {
+                partUrls.push(`${baseUrl}/${filePrefix}_part${i}.${extension}`);
+            }
+
+            const buffers = [];
+            for (let i = 0; i < totalParts; i++) {
+                const response = await fetch(partUrls[i]);
+                if (!response.ok) {
+                    throw new Error(`Failed to load part: ${partUrls[i]}`);
+                }
+                const buffer = await response.arrayBuffer();
+                buffers.push(buffer);
+
+                const progress = ((i + 1) / totalParts) * 100;
+                document.querySelector(&quot;#unity-progress-bar-full&quot;).style.width = `${progress}%`;
+            }
+
+            const totalLength = buffers.reduce((acc, buffer) => acc + buffer.byteLength, 0);
+            const combinedBuffer = new Uint8Array(totalLength);
+            let offset = 0;
+
+            buffers.forEach((buffer) => {
+                combinedBuffer.set(new Uint8Array(buffer), offset);
+                offset += buffer.byteLength;
+            });
+
+            return combinedBuffer;
+        }
+
+        var container = document.querySelector(&quot;#unity-container&quot;);
+        var canvas = document.querySelector(&quot;#unity-canvas&quot;);
+        var loadingBar = document.querySelector(&quot;#unity-loading-bar&quot;);
+        var progressBarFull = document.querySelector(&quot;#unity-progress-bar-full&quot;);
+        var warningBanner = document.querySelector(&quot;#unity-warning&quot;);
+
+        let myGameInstance = null;
+        let isAdShown = false;
+
+        function unityShowBanner(msg, type) {
+            function updateBannerVisibility() {
+                warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+            }
+            var div = document.createElement('div');
+            div.innerHTML = msg;
+            warningBanner.appendChild(div);
+            if (type == 'error') div.style = 'background: red; padding: 10px;';
+            else {
+                if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+                setTimeout(function() {
+                    warningBanner.removeChild(div);
+                    updateBannerVisibility();
+                }, 5000);
+            }
+            updateBannerVisibility();
+        }
+
+        function showAdOnClick() {
+            if (!isAdShown &amp;&amp; typeof sdk !== 'undefined' &amp;&amp; typeof sdk.showBanner !== 'undefined') {
+                sdk.showBanner();
+                isAdShown = true;
+            }
+        }
+
+        var buildUrl = &quot;https://cdn.jsdelivr.net/gh/gru6nny/ohd@main/Build&quot;;
+        var loaderUrl = buildUrl + &quot;/Granny.loader.js&quot;;
+
+        async function initializeGame() {
+            try {
+                const dataBuffer = await mergeUnityWebFiles(buildUrl, &quot;Granny&quot;, 2, &quot;data&quot;);
+                const wasmBuffer = await mergeUnityWebFiles(buildUrl, &quot;Granny&quot;, 2, &quot;wasm&quot;);
+
+                const dataBlobUrl = URL.createObjectURL(new Blob([dataBuffer], { type: &quot;application/octet-stream&quot; }));
+                const wasmBlobUrl = URL.createObjectURL(new Blob([wasmBuffer], { type: &quot;application/octet-stream&quot; }));
+
+                var config = {
+                    dataUrl: dataBlobUrl,
+                    frameworkUrl: buildUrl + &quot;/Granny.framework.js&quot;,
+                    codeUrl: wasmBlobUrl,
+                    streamingAssetsUrl: &quot;https://cdn.jsdelivr.net/gh/gru6nny/ohd@main/StreamingAssets&quot;,
+                    companyName: &quot;Anastasia Kazantseva&quot;,
+                    productName: &quot;Granny&quot;,
+                    productVersion: &quot;1.0&quot;,
+                    showBanner: unityShowBanner,
+                };
+
+                var script = document.createElement(&quot;script&quot;);
+                script.src = loaderUrl;
+                script.onload = () => {
+                    createUnityInstance(canvas, config, (progress) => {
+                        progressBarFull.style.width = 100 * progress + &quot;%&quot;;
+                    }).then((unityInstance) => {
+                        myGameInstance = unityInstance;
+                        loadingBar.style.display = &quot;none&quot;;
+                        // Oyun yüklendiğinde tıklama olayını ekle
+                        canvas.addEventListener('pointerdown', showAdOnClick);
+                        canvas.addEventListener('touchstart', showAdOnClick);
+                    }).catch((message) => {
+                        alert(message);
+                    });
+                };
+
+                document.body.appendChild(script);
+            } catch (error) {
+                console.error(&quot;Game initialization failed:&quot;, error);
+            }
+        }
+
+        initializeGame();
+    </script><script> 
+function toggleFullscreen() {
+    const elem = document.documentElement;
+
+    if (!document.fullscreenElement) {
+
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+            elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+            elem.msRequestFullscreen();
+        }
+    } else {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+        }
+    }
+}
+
+document.addEventListener(&quot;keydown&quot;, function() {
+  if (event.key === &quot;f&quot; || event.key === &quot;F&quot;) {
+    toggleFullscreen();
+  }
+})</script>
+
+<!-- ===== Fullscreen button (added) ===== -->
+<style>
+  #fs-btn {
+    position: fixed; top: 10px; right: 10px; z-index: 2147483647;
+    padding: 8px 14px; background: #000; color: #fff; border: 2px solid #fff;
+    font: bold 13px Consolas, 'Courier New', monospace; letter-spacing: .15em;
+    box-shadow: 0 0 12px rgba(255,255,255,.35), 3px 3px 0 #555;
+    cursor: pointer; opacity: .75; transition: opacity .2s, transform .1s;
+  }
+  #fs-btn:hover { opacity: 1; transform: scale(1.05); }
+  #fs-btn:active { transform: scale(.95); }
+  :fullscreen #fs-btn { opacity: .25; }
+</style>
+<button id=&quot;fs-btn&quot; type=&quot;button&quot;>&amp;#x26F6; FULLSCREEN</button>
+<script>
+(function () {
+  var GAME_SRC = &quot;&quot;;
+  var btn = document.getElementById('fs-btn');
+  function openTab() {
+    // Inside Google Sites: open the game in a new about:blank tab
+    var url = URL.createObjectURL(new Blob([GAME_SRC], { type: 'text/html' }));
+    window.open(url, '_blank');
+  }
+  btn.addEventListener('click', function () {
+    var el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else if (GAME_SRC &amp;&amp; !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      openTab();
+    } else {
+      try {
+        var p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        if (p &amp;&amp; p.catch) p.catch(function () { if (GAME_SRC) openTab(); });
+      } catch (e) { if (GAME_SRC) openTab(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>&quot;;
+  var btn = document.getElementById('fs-btn');
+  function openTab() {
+    // Inside Google Sites: open the game in its own full-window tab
+    var w = window.open('about:blank', '_blank');
+    if (!w) return;
+    try { w.document.open(); w.document.write(GAME_SRC); w.document.close(); }
+    catch (e) { w.location.href = URL.createObjectURL(new Blob([GAME_SRC], { type: 'text/html' })); }
+  }
+  btn.addEventListener('click', function () {
+    var el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else if (GAME_SRC &amp;&amp; !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      openTab();
+    } else {
+      try {
+        var p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        if (p &amp;&amp; p.catch) p.catch(function () { if (GAME_SRC) openTab(); });
+      } catch (e) { if (GAME_SRC) openTab(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen></iframe></div>
+</main>
+<footer>Adryn's Games</footer>
+</body>
+</html>

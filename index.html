@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home - Adryn's Games</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0f1115; color: #e6e6e6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Helvetica, Arial, sans-serif; }
+a { color: #8ab4ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.agnav { display: flex; align-items: center; gap: 24px;
+  padding: 14px 24px; background: #15181f;
+  border-bottom: 1px solid #262a33;
+  position: sticky; top: 0; z-index: 50; }
+.agnav-brand { font-weight: 700; font-size: 18px; color: #fff; }
+.agnav-links { list-style: none; display: flex; gap: 18px;
+  margin: 0; padding: 0; flex-wrap: wrap; }
+.agnav-links a { color: #cfd2d8; font-size: 15px; }
+.agnav-links a:hover { color: #fff; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { margin-top: 0; font-weight: 700; letter-spacing: -0.3px; }
+
+/* Home tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px; margin-top: 20px; }
+.tile { background: #1a1e27; border: 1px solid #262a33; border-radius: 12px;
+  padding: 18px; transition: transform 0.12s, border-color 0.12s; display: block; }
+.tile:hover { transform: translateY(-2px); border-color: #3a4152;
+  text-decoration: none; }
+.tile h2 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+.tile p { margin: 0; color: #9aa0ab; font-size: 14px; }
+
+/* Game frame wrapper */
+.gameframe { background: #000; border-radius: 10px; overflow: hidden;
+  border: 1px solid #262a33; margin-top: 16px; }
+.gameframe iframe { display: block; width: 100%; height: 720px;
+  border: 0; background: #000; }
+
+footer { text-align: center; padding: 20px; color: #6b7080; font-size: 12px; }</style>
+
+</head>
+<body>
+<nav class="agnav">
+  <a href="index.html" class="agnav-brand">Adryn's Games</a>
+  <ul class="agnav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="granny.html">Granny</a></li>
+    <li><a href="slope.html">Slope</a></li>
+    <li><a href="motox3m.html">Moto X3M</a></li>
+    <li><a href="snow-rider-3d.html">Snow Rider 3D</a></li>
+  </ul>
+</nav>
+<main>
+<h1>Adryn's Games</h1><p style="color:#9aa0ab;max-width:640px;">Pick a game. Everything runs right here in the browser.</p><div class="tiles"><a class="tile" href="granny.html"><h2>Granny</h2><p>Horror survival.</p></a><a class="tile" href="slope.html"><h2>Slope</h2><p>Endless neon ball runner.</p></a><a class="tile" href="motox3m.html"><h2>Moto X3M</h2><p>Stunt-bike physics racing.</p></a><a class="tile" href="snow-rider-3d.html"><h2>Snow Rider 3D</h2><p>Downhill sled dodger.</p></a></div>
+</main>
+<footer>Adryn's Games</footer>
+</body>
+</html>
